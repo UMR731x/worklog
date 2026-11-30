@@ -178,6 +178,19 @@ function renderEntryHeading() {
   if (state.entry) metadata.append(entryTimes(state.project, state.entry));
 }
 
+function exportEntry() {
+  const name = entryName(state.project, state.entry);
+  const markdown = new Blob([editor.textarea.value], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(markdown);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = /\.md$/i.test(name) ? name : `${name}.md`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 async function addEntry() {
   await navigate(async () => {
     const now = new Date();
@@ -237,6 +250,7 @@ function setupEvents() {
   document.getElementById("today").textContent = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
   document.getElementById("add-entry").addEventListener("click", () => addEntry().catch(showError));
   document.getElementById("empty-add-entry").addEventListener("click", () => addEntry().catch(showError));
+  document.getElementById("export-entry").addEventListener("click", exportEntry);
   document.getElementById("dismiss-notice").addEventListener("click", () => { document.getElementById("notice").hidden = true; });
   document.getElementById("toggle-sidebar").addEventListener("click", () => document.getElementById("layout").classList.toggle("sidebar-open"));
   setupStatusPicker((status) => navigate(async () => {

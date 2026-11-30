@@ -264,7 +264,7 @@
 
 .entry-heading-copy {
   min-width: 0;
-  flex: 1;
+  flex: 1 1 auto;
 }
 
 .entry-title-row {
@@ -297,6 +297,7 @@
 
 .editor-modes {
   display: flex;
+  margin-left: auto;
   border: 1px solid light-dark(#d5e2d9, #333e48);
   background: light-dark(#f0f4f1, #141a20);
   padding: 3px;
