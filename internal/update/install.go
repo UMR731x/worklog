@@ -158,7 +158,7 @@ func startReplacement(executable string) (*os.File, error) {
 	return writer, nil
 }
 
-// ReleaseRestart lets the new process continue after the HTTP server and data roots close.
+// ReleaseRestart lets the new process continue after the application and data roots close.
 func (u *Updater) ReleaseRestart() {
 	u.mu.Lock()
 	defer u.mu.Unlock()

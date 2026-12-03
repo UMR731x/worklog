@@ -1,20 +1,20 @@
 # 工作手记 · Worklog
 
-本地运行的日常工作进度记录工具。启动 Go 程序后自动打开浏览器，项目、Markdown 记录和图片保存在自己选择的文件夹中。
+本地运行的日常工作进度记录工具，使用 [MyGo](https://github.com/egoist/mygo) 原生 Go UI。启动后直接显示桌面窗口，项目、Markdown 记录和图片保存在自己选择的文件夹中。
 
 在 [Releases](https://github.com/UMR731x/worklog/releases) 下载 `windows-x86_64.exe`、`linux-x86_64.bin` 或源码 ZIP。Linux 下载后先运行 `chmod +x linux-x86_64.bin`，再运行 `./linux-x86_64.bin`。
 
-![工作手记界面，图中为演示项目](docs/screenshot.png)
+![工作手记原生界面，图中为演示项目](docs/screenshot.png)
 
 ## 使用
 
-- **Windows x64**：双击 `worklog.exe`，浏览器会自动打开。程序无需安装 Go、Node.js 或数据库。
-- **Linux x64**：运行 `./worklog`，通过系统的 `xdg-open` 打开默认浏览器；也可以访问终端打印的本机地址。
+- **Windows x64**：双击可执行文件即可打开桌面窗口，无需安装 Go、Node.js、WebView2 或数据库。
+- **Linux x64**：在桌面会话中运行可执行文件，需要 GTK 3 运行库。Debian / Ubuntu 安装 `libgtk-3-0`（部分版本为 `libgtk-3-0t64`），Arch Linux 安装 `gtk3`。
 - 程序目录需可写，首次启动会在可执行文件旁创建 `data/`。在「设置」中可浏览文件夹或填写完整路径，切换工作目录。
-- 启动后显示系统托盘图标，点击图标或选择菜单中的「打开工作手记」可重新打开页面；右键菜单中的「彻底退出」会关闭后台服务并移除托盘图标。
-- 页面右上角的电源按钮会先保存编辑再退出。托盘退出前请确认状态栏显示已保存；关闭浏览器标签页会保留后台程序运行。Linux 终端也可按 `Ctrl+C` 退出。
+- 启动后显示系统托盘图标，菜单中的「打开工作手记」可显示并聚焦窗口；「彻底退出」会先保存编辑，再关闭程序并移除图标。
+- 点击窗口标题栏的关闭按钮、界面右上角的电源按钮，或托盘菜单中的「彻底退出」，都会先保存编辑并彻底退出。保存失败时保留窗口和编辑内容并提示错误。
 
-程序只监听 `127.0.0.1`，端口由操作系统分配。前端资源已嵌入可执行文件，项目编辑可离线使用。Linux 托盘需要桌面支持 StatusNotifierItem / AppIndicator；GNOME 可能需要启用对应的托盘扩展。Windows 图标可能收纳在任务栏的隐藏图标区域。
+程序使用 MyGo 原生控件和 Markdown 渲染器，项目编辑可离线使用，无需本机 HTTP 服务或浏览器。Linux 托盘需要 `libayatana-appindicator3`（Debian / Ubuntu 包名为 `libayatana-appindicator3-1`）及支持 AppIndicator 的桌面；GNOME 可能需要启用对应的托盘扩展。Windows 图标可能收纳在任务栏的隐藏图标区域。
 
 ## 功能
 
@@ -25,21 +25,21 @@
 - 每条记录的标题下显示创建时间和最后修改时间，按本机时区显示到分钟；修改正文或名称会更新修改时间。旧记录没有历史时间时显示「未记录」，之后的修改会开始记录时间。
 - 主编辑区的状态选择面板显示状态色点、中文说明和选中标记，可用方向键选择、Enter 确认或 Esc 关闭。
 - Markdown 编辑、分栏和预览，支持任务列表、表格、代码块及图片。
-- 点击记录标题旁的「导出 Markdown」按钮，将当前记录下载为以记录名称命名的 `.md` 文件，包含尚未自动保存的正文。图片链接原样保留，图片文件需另行复制。
+- 点击记录标题旁的「导出 Markdown」按钮，通过系统保存对话框选择 `.md` 文件的保存位置，包含尚未自动保存的正文。图片链接原样保留，图片文件需另行复制。
 - 图片可以选择文件、粘贴或拖入编辑区，保存到对应项目的 `sources/`。
 - 停止输入 600 毫秒后自动保存，也可点击「保存」或按 `Ctrl+S` / `Cmd+S`。
-- 切换项目、记录或工作目录前等待保存。保存失败时保留当前编辑，提示错误；关闭有未保存内容的标签页时，浏览器会提示确认。
+- 切换项目、记录或工作目录前保存正文；保存失败时保留当前编辑并停止切换。
 - 工作目录切换后展示新目录内容，原数据保持原位；目录选择在下次启动时恢复。
-- 在设置中选择日间、夜间或跟随系统。主题立即生效，保存在程序目录的 `settings.json` 中；重启、更换端口或切换工作目录后仍然保留。
-- 新图标用于页面、浏览器标签、系统托盘及 Windows 可执行文件。
+- 在设置中选择日间、夜间或跟随系统。主题立即生效，保存在程序目录的 `settings.json` 中；重启或切换工作目录后仍然保留。
+- 图标用于窗口、任务栏、系统托盘及 Windows 可执行文件。
 
 ## 软件更新
 
 右下角「软件更新」每天首次启动时自动检查 [GitHub 正式 Release](https://github.com/UMR731x/worklog/releases/latest)，也可手动检查。检查请求最多等待 15 秒，失败会显示在更新窗口中，正常编辑不受影响。检查日期缓存在程序目录的 `.worklog-update.json`。
 
-发现新版本后，点击「下载并更新」：先保存当前编辑，再下载当前平台的 `windows-x86_64.exe` 或 `linux-x86_64.bin`，替换当前程序、重启并删除旧程序文件。更新保留项目、图片、主题和目录设置。下载失败或替换失败时保留或恢复当前程序；安装期间请保持页面打开。
+发现新版本后，点击「下载并更新」：先保存当前编辑，再下载当前平台的 `windows-x86_64.exe` 或 `linux-x86_64.bin`，替换当前程序、重启并删除旧程序文件。更新保留项目、图片、主题和目录设置。下载失败或替换失败时保留或恢复当前程序；安装期间暂停编辑，完成后显示新版窗口。
 
-本地构建默认版本为 `v0.4.0-dev`。更新只安装版本号更高的正式版，不会降级；测试版可以升级到同版本号的正式版，例如从 `v0.4.0-dev` 升级至 `v0.4.0`。
+本地构建默认版本为 `v0.5.0-dev`。更新只安装版本号更高的正式版，不会降级；测试版可以升级到同版本号的正式版，例如从 `v0.5.0-dev` 升级至 `v0.5.0`。
 
 ## 数据保存
 
@@ -84,7 +84,7 @@ data/
 
 ## 从源码构建
 
-需要 **Go 1.25 或更新版本**。首次构建下载锁定版本的 Markdown、托盘及版本比较依赖，无需前端构建工具、C 编译器或额外数据库依赖。
+需要 **Go 1.27.3 或更新版本**。首次构建下载锁定的 MyGo v0.11.1 及其依赖，无需前端构建工具、C 编译器或额外数据库依赖。Linux 运行时需要上文列出的桌面运行库，交叉编译不需要安装这些库。
 
 Linux / macOS 构建机：
 
@@ -109,29 +109,27 @@ Windows 使用 GUI 子系统构建，双击不会附带控制台窗口；启动�
 
 发布前，在 `docs/releases/<版本标签>.md` 编写并确认说明。Release 工作流仅手动触发：在 GitHub 的 Actions → Release → Run workflow 中选择 `main`，填写已存在的版本标签 `tag`。工作流从该标签构建，将标签通过 `VERSION` 写入程序，再发布两个可执行文件；GitHub 自动提供对应的源码 ZIP。推送分支或版本标签不会自动运行发布任务。同一版本选择 GitHub CLI 或该工作流发布一次，已发布的版本不再运行发布工作流。
 
-图标源文件为 `web/icon.svg`，托盘使用 `web/icon.png`，Windows 多尺寸图标为 `assets/worklog.ico`。`resources_windows_amd64.syso` 是图标生成的 Windows 资源，可用 `go run github.com/akavel/rsrc@v0.10.2 -arch amd64 -ico assets/worklog.ico -o resources_windows_amd64.syso` 重新生成。
+图标源文件为 `web/icon.svg`，窗口与托盘使用 `assets/icon.png`，Windows 多尺寸图标为 `assets/worklog.ico`。`resources_windows_amd64.syso` 是图标生成的 Windows 资源，可用 `go run github.com/akavel/rsrc@v0.10.2 -arch amd64 -ico assets/worklog.ico -o resources_windows_amd64.syso` 重新生成。
 
 开发时建议先编译再运行，使数据稳定保存在所构建程序旁。`go run .` 的可执行文件位于 Go 的临时目录，不适合保存实际工作记录。
 
 ## 验证
 
 ```sh
-go test -buildvcs=false ./internal/workspace ./internal/server ./internal/update
+go test -buildvcs=false ./internal/desktop ./internal/workspace ./internal/update
 go vet -buildvcs=false ./...
 ```
 
-自动化用例覆盖记录持久化、同日条目不覆盖、目录切换后的迟到写入、图片读写与删除、异常 JSON 隔离、HTTP 编辑流程、Markdown 渲染和本机服务的浏览器访问边界。
-
-已在 Linux 下使用 Chromium 验证项目编辑、三种主题、系统主题变化、主题重启恢复、真实 GitHub 更新检查及更新失败后的编辑恢复；使用隔离 D-Bus 托盘宿主验证图标、菜单和完整退出。更新测试覆盖每日检查缓存、开发版不降级、损坏下载、替换回退，以及实际子进程重启和旧文件删除。Windows 版本完成交叉编译；Windows 托盘及自更新的实机表现待测试。
+原生界面测试使用 MyGo `ui.Tester` 操作实际控件，覆盖编辑与自动保存、重命名与删除、状态选择、图片粘贴与撤销、拖入图片、视图切换、保存失败后的内容保留和导出，以及主题和目录设置。存储与更新测试继续覆盖旧 JSON 兼容、同日条目不覆盖、图片读写、异常 JSON 隔离、每日检查缓存、损坏下载、替换回退、子进程重启及旧文件删除。
 
 ## 代码结构
 
-- `main.go`：程序启动、本机 HTTP 服务、退出流程。
+- `main.go`：程序启动、数据目录及更新交接。
+- `internal/desktop/`：MyGo 原生窗口、编辑器、文件对话框、主题、托盘及更新界面。
 - `internal/workspace/`：项目 JSON、图片、工作目录和设置的持久化。
-- `internal/server/`：HTTP 接口、Markdown 渲染和静态资源。
-- `internal/platform/`：Windows / Linux 的浏览器打开和错误提示。
-- `internal/platform/tray.go`：系统托盘图标、打开和退出菜单。
+- `internal/platform/`：Windows / Linux 启动错误提示。
 - `internal/update/`：正式版本检查、下载、程序替换及重启交接。
-- `web/`：无需构建的 HTML、CSS、JavaScript，由 Go 内嵌。
+- `assets/`：窗口、托盘和 Windows 程序图标。
+- `internal/server/`、`web/`：保留的旧 WebUI 源码和测试，原生程序入口不再引用或启动它们。
 
-原始需求中的 MyGo 桌面框架已按确认方案调整为 Go 本地服务与外部浏览器；数据仍按 JSON 项目目录组织。Markdown 渲染使用 [goldmark](https://github.com/yuin/goldmark)，其 MIT 许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+v0.5.0 原生界面直接读取原有 `settings.json` 和项目 JSON，无需迁移数据库或移动工作目录。第三方依赖许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

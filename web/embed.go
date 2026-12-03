@@ -1,9 +1,12 @@
 package web
 
-import "embed"
+import (
+	"embed"
+
+	"worklog/assets"
+)
 
 //go:embed index.html *.css *.js icon.svg
 var Assets embed.FS
 
-//go:embed icon.png
-var Icon []byte
+var Icon = assets.Icon
